@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The cutoff is allowed to be zero and the comparisons also apply at the cutoff itself.",
+      "clause": "eventual-linear-growth",
+      "conclusion": "The lower inequality places the threshold above the lower-bound multiple and the upper inequality places it below the upper-bound multiple. Both comparisons allow equality.",
+      "definitions": "Linear growth is expanded into simultaneous lower and upper constant multiples of the same size for the defined threshold.",
+      "dependencies": "Section Five asks for the asymptotic order. The known linear upper bound may be used with multiplier one after raising the cutoff.",
+      "hypotheses": "Both constants are strictly positive and the implication restricts sizes to those at or beyond the cutoff.",
+      "nonvacuity": "Every natural number at least the cutoff is included, so testing an unbounded subsequence alone would not satisfy the target.",
+      "quantifiers": "One pair of positive real constants and one natural number cutoff precede the universal quantifier over sizes.",
+      "scope_and_credit": "Page eleven, Section Five, opening paragraph, final sentence identifies Weida Liu’s linear-growth question. Geneson supplied the cited upper bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At sizes zero and one there is no off-diagonal pair, so the graph requirement makes the ratio set empty.",
+      "clause": "non-clique-graph",
+      "conclusion": "A qualifying matrix encodes exactly a loopless directed graph with some missing directed arc.",
+      "definitions": "The finite index type has exactly the given number of vertices, with columns as sources and rows as destinations. A one means the arc is absent.",
+      "dependencies": "Page two defines the weights by arcs and page three specifies the binary non-edge convention used by the Lean matrix.",
+      "hypotheses": "The entries are zero or one, the diagonal is zero, and at least one pair of distinct vertices has entry one.",
+      "nonvacuity": "At size two an off-diagonal non-edge is possible. Fixed-point and stability conditions must still be established for a ratio witness.",
+      "quantifiers": "For a size and proposed ratio the witness quantifies over one square matrix, checks all entries, and requires one off-diagonal non-edge.",
+      "scope_and_credit": "This is Liu’s non-clique network condition in Section Two. It allows directed graphs without imposing symmetry or connectivity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict inequalities exclude either parameter being zero and exclude an inhibition ratio equal to one.",
+      "clause": "legal-parameters-and-ratio",
+      "conclusion": "The ratio equality preserves the definition of the prescribed ratio. Its strict lower bound of one is enforced at the start of the witness.",
+      "definitions": "The inhibition ratio is the second parameter times one minus the first parameter, divided by the first parameter.",
+      "dependencies": "Section One on page two specifies both the legal parameter range and the inhibition ratio before defining the threshold.",
+      "hypotheses": "Both parameters are positive and the first is less than the second divided by one plus the second. This implies the explicit upper bound of one on the first.",
+      "nonvacuity": "Each ratio strictly above one admits legal parameters by solving for the second parameter with the first chosen strictly between zero and one.",
+      "quantifiers": "For each witness size, ratio, and graph, the existence claim supplies one pair of real parameters at that exact ratio.",
+      "scope_and_credit": "These are restrictions in Liu’s stated model. The exact-ratio equality is shared by the threshold definition and its Lean witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal computation uses the zero diagonal of the non-edge matrix and agrees with the loopless weight convention.",
+      "clause": "weight-matrix-and-drive",
+      "conclusion": "The diagonal is one, arc entries off the diagonal are one minus the first parameter, and missing arcs have one plus the second parameter.",
+      "definitions": "The three summands are the scaled identity, the constant matrix with entry one minus the first parameter, and the scaled non-edge matrix.",
+      "dependencies": "Page two gives the weights entry by entry and page three, Equation Three, gives this identity for the matrix used by the fixed point.",
+      "hypotheses": "The drive is normalized to one as in Section Two. The non-edge matrix and the selected parameters are shared with the witness.",
+      "nonvacuity": "Rescaling a positive uniform drive to one preserves coordinate positivity and does not change the matrix whose eigenvalues control stability.",
+      "quantifiers": "The matrix is defined for the selected graph and legal parameters and determines every coefficient at the fixed size.",
+      "scope_and_credit": "This is Liu’s CTLN matrix identity with normalized input. Its entries determine the fixed-point, spectral and nondegeneracy tests.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero coordinate would place a vertex outside full support, so coordinatewise weak positivity would be insufficient.",
+      "clause": "full-support-fixed-point",
+      "conclusion": "The conjunct supplies a fully active solution of the fixed-point equation. The adjacent spectral conjunct imposes linear stability.",
+      "definitions": "Full support is coordinatewise strict positivity. The fixed-point equation is multiplication by the constructed matrix with an all-ones right-hand side.",
+      "dependencies": "The fixed-point characterization immediately after Equation Three on page three relates strict positivity and the normalized matrix equation.",
+      "hypotheses": "Normalization fixes the right-hand side to one at every vertex. Strict positivity puts the point in the region where all coordinates are active.",
+      "nonvacuity": "Global nondegeneracy includes the full principal block for a nonempty network. The target still requires existence of the positive solution.",
+      "quantifiers": "For the matrix constructed from the same witness graph and parameters there exists one real vector whose every coordinate is strictly positive.",
+      "scope_and_credit": "This is the full-support condition of Liu’s threshold. It asks about a fixed point supported on the entire size-indexed graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A purely imaginary eigenvalue, including zero, is excluded because its real part is on the boundary.",
+      "clause": "positive-stability",
+      "conclusion": "Excluding determinant zeros there is equivalent to requiring strictly positive real parts for all complex eigenvalues.",
+      "definitions": "A complex number is an eigenvalue when its scalar multiple of the identity minus the complexified matrix has zero determinant.",
+      "dependencies": "The paragraph immediately following Equation Three identifies this positive-stability criterion for the negative of the active linearization.",
+      "hypotheses": "The real matrix from the same witness is mapped into the complex numbers, and the tested real parts are less than or equal to zero.",
+      "nonvacuity": "Positive coordinates solve the fixed-point equation, while this independent conjunct enforces the positive stability of the matrix.",
+      "quantifiers": "The determinant exclusion applies to every complex number in the closed left half-plane for the single witness matrix.",
+      "scope_and_credit": "The real-part sign is for the matrix equal to identity minus the weight matrix, as specified in Liu’s Section Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset is excluded. Singleton subsets and the entire vertex set are both included whenever nonempty.",
+      "clause": "global-nondegeneracy",
+      "conclusion": "The original block and each of its single-column replacements must have nonzero determinant.",
+      "definitions": "A principal block uses the same index subset on both axes. Each updated block replaces precisely one column by the all-ones vector.",
+      "dependencies": "The nondegeneracy definition on page three immediately before Lemma Two dot One enumerates both determinant conditions.",
+      "hypotheses": "The subset is nonempty and the column index belongs to it. The block is taken from the same real witness matrix.",
+      "nonvacuity": "Checking a single large block would omit the conditions on smaller nonempty principal subsets. The universal clause checks all of them.",
+      "quantifiers": "The target checks every nonempty finite subset of vertices and every column indexed by that subset.",
+      "scope_and_credit": "Liu recalls global nondegeneracy from the earlier CTLN literature. This clause retains the global condition on the witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When no witness exists, including at sizes zero and one, the explicit branch sets the threshold to one. No attaining ratio is required for a supremum.",
+      "clause": "threshold-supremum",
+      "conclusion": "The asymptotic conclusion compares this supremum, with the specified empty-set convention, to positive linear multiples of size.",
+      "definitions": "The threshold is the real supremum of the set in the nonempty branch and the real number one in the empty branch.",
+      "dependencies": "The threshold definition is on page two after Equation Two. Its cited upper bound ensures boundedness in the asymptotic range where the conclusion is tested.",
+      "hypotheses": "Set membership uses the witness predicate at that size and ratio. All graph, parameter, fixed-point, stability and nondegeneracy conditions apply together.",
+      "nonvacuity": "For all sufficiently large sizes a positive linear lower bound would exceed one and force the admissible set to be nonempty.",
+      "quantifiers": "At each exact natural size the set contains every real ratio admitting at least one legal nondegenerate, non-clique stable full-support witness.",
+      "scope_and_credit": "Liu defines the threshold on exact size. The target does not change it into a threshold for graphs of size at most the given size.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "19e38d420cdbd576910369f1478a288cd2bf2970ff3742a0d451f0bf72fab5b2",
+  "repository": "lean4human/L4H-20261211-221809-CBEB-LinearGrowthOfTheNonCliqueStabilityThreshold",
+  "reviewer_operation": "site-review-9lGH_pkPtfYQqB3aAM0YHulLxjZ07-0Yh4AbnRGI1cs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Liu’s Section Five explicitly asks whether the threshold grows linearly. Page two defines that threshold from witnesses at the exact size and states the cited upper bound. Page three defines the graph encoding, the normalized matrix, the positive full-support equation, the spectral sign and global nondegeneracy. The frozen target represents every witness condition and both branches of the threshold, then puts two positive constants and a common cutoff before the universal size quantifier.",
+  "source_digest": "25c3d07d74f1fa7462c7f53d02b99bc3393cdd145da846fa03ca83d8dd15b439",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "肯定答案将给出与线性上界同阶的下界，确定非退化非团网络容许线性稳定全支撑不动点时抑制比值上确界的渐近阶。"
         }
       },
+      "review": {
+        "boundary_cases": "The ratio set is empty at sizes zero and one and the threshold is then one. The stable spectrum excludes the imaginary axis, and nondegeneracy tests all nonempty principal subsets.",
+        "correspondence": {
+          "conclusion": "Two positive real constants bound the threshold below and above by linear multiples of the network size at every natural size from one common cutoff onward.",
+          "correspondence": "The graph and matrix clauses describe the same witness class as the paper. The two-sided eventual inequalities are the definition of the linear asymptotic order asked about in the source.",
+          "definitions": "The target uses the supremum of admissible exact-size inhibition ratios from Section One. It implements the non-edge matrix, normalized CTLN matrix, stability and nondegeneracy in Section Two.",
+          "hypotheses": "A witness consists of a loopless non-clique digraph and legal real parameters at the prescribed ratio, with a strictly positive full-support fixed point, strict positive stability and global nondegeneracy.",
+          "reviewer": "site-review-9lGH_pkPtfYQqB3aAM0YHulLxjZ07-0Yh4AbnRGI1cs",
+          "scope": "This answers the linear-growth alternative. The same opening paragraph separately asks for logarithmic and square-root lower bounds and leaves the exact order as its broader question.",
+          "source_statement": "The last sentence of the opening paragraph of Section Five on page eleven of Liu’s second arXiv version explicitly asks whether the threshold has linear growth."
+        },
+        "dependencies": "The source question is on page eleven. The threshold and the upper bound cited from Geneson are on page two. The witness conditions are on page three. The Lean target imports Mathlib.",
+        "domains": "Sizes are natural numbers, inhibition ratios and network parameters are real, vertices form a finite set of the given size, and eigenvalues are taken over the complex numbers.",
+        "evidence": {
+          "audit_sha256": "fe084135b6c44555289b32be77a3e6a5b1f516bf43cb0da6cff0f0d1e822e8f8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "19e38d420cdbd576910369f1478a288cd2bf2970ff3742a0d451f0bf72fab5b2"
+        },
+        "nonvacuity": "The eventual claim ranges over every size after the cutoff. A positive linear lower bound eventually exceeds the empty-set value, so it would require actual exact-size witnesses at all sufficiently large sizes.",
+        "preparer": "site-publication-3258c485be5389ddd7f0382508b9a2bbc7f42240",
+        "reviewer": "site-review-9lGH_pkPtfYQqB3aAM0YHulLxjZ07-0Yh4AbnRGI1cs",
+        "source_sha256": "25c3d07d74f1fa7462c7f53d02b99bc3393cdd145da846fa03ca83d8dd15b439",
+        "target_digest": "da1149e0c80a6b1bd978fa7ff17e6f4e094327e12a2d2d5f3372149d96275662"
+      },
       "source": {
         "authors": [
           "Weida Liu"
@@ -34,7 +58,7 @@
         "revision": "3258c485be5389ddd7f0382508b9a2bbc7f42240",
         "sha256": "25c3d07d74f1fa7462c7f53d02b99bc3393cdd145da846fa03ca83d8dd15b439"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "da1149e0c80a6b1bd978fa7ff17e6f4e094327e12a2d2d5f3372149d96275662"
     }
   }
