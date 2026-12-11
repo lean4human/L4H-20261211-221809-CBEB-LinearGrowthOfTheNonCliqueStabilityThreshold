@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does $q^*(n)=\\Theta(n)$ for the threshold defined below? That is, do there exist two real constants $c,C>0$ and an integer $n_0\\ge 0$ such that every integer $n\\ge n_0$ satisfies\n\n$$\nc n\\le q^*(n)\\le C n?\n$$",
+      "id": "eventual-linear-growth",
+      "lean_fragment": "  ∃ c C : ℝ, 0 < c ∧ 0 < C ∧\n    ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →\n      c * (n : ℝ) ≤ qStar n ∧ qStar n ≤ C * (n : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a nonnegative integer $n$, write $[n]=\\{1,\\ldots,n\\}$. Consider loopless directed graphs on $[n]$. A graph is non-clique if some ordered pair of distinct vertices is missing its arc. Its non-edge matrix $N$ has zero diagonal and, for $i\\ne j$, has $N_{ij}=1$ if the arc from $j$ to $i$ is absent and $N_{ij}=0$ otherwise.",
+      "id": "non-clique-graph",
+      "lean_fragment": "  let hasWitness (n : ℕ) (q : ℝ) : Prop :=\n    1 < q ∧\n      ∃ N : Matrix (Fin n) (Fin n) ℝ,\n        (∀ i j, N i j = 0 ∨ N i j = 1) ∧\n        (∀ i, N i i = 0) ∧\n        (∃ i j, i ≠ j ∧ N i j = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use legal real parameters $\\varepsilon,\\delta>0$ satisfying $\\varepsilon<\\delta/(1+\\delta)$. Their inhibition ratio is $q=\\delta(1-\\varepsilon)/\\varepsilon>1$.",
+      "id": "legal-parameters-and-ratio",
+      "lean_fragment": "        ∃ ε δ : ℝ,\n          0 < ε ∧ ε < 1 ∧ 0 < δ ∧ ε < δ / (1 + δ) ∧\n          δ * (1 - ε) / ε = q ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use legal real parameters $\\varepsilon,\\delta>0$ satisfying $\\varepsilon<\\delta/(1+\\delta)$. Their inhibition ratio is $q=\\delta(1-\\varepsilon)/\\varepsilon>1$. At uniform input one, let $I_n$ be the identity, let $J_n$ be the all-ones matrix, and set\n\n$$\nA=I_n-W=\\varepsilon I_n+(1-\\varepsilon)J_n+(\\delta+\\varepsilon)N,\n$$\n\nwhere $W$ is the network weight matrix.",
+      "id": "weight-matrix-and-drive",
+      "lean_fragment": "          let A : Matrix (Fin n) (Fin n) ℝ :=\n            ε • (1 : Matrix (Fin n) (Fin n) ℝ) +\n              Matrix.of (fun _ _ => 1 - ε) + (δ + ε) • N",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A linearly stable full-support fixed point is a vector $x\\in\\mathbb R^n$ with every $x_i>0$ and $Ax=\\mathbf 1$, such that every complex eigenvalue of $A$ has strictly positive real part.",
+      "id": "full-support-fixed-point",
+      "lean_fragment": "          (∃ x : Fin n → ℝ, (∀ i, 0 < x i) ∧ A.mulVec x = (fun _ => 1)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that every complex eigenvalue of $A$ has strictly positive real part.",
+      "id": "positive-stability",
+      "lean_fragment": "          (∀ z : ℂ, z.re ≤ 0 →\n            (z • (1 : Matrix (Fin n) (Fin n) ℂ) - A.map Complex.ofReal).det ≠ 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The network is nondegenerate if, for every nonempty $\\rho\\subseteq[n]$, the principal submatrix $A_\\rho$ is nonsingular and, for every column index $i\\in\\rho$, replacing column $i$ of $A_\\rho$ by the all-ones vector also yields a nonsingular matrix.",
+      "id": "global-nondegeneracy",
+      "lean_fragment": "          (∀ s : Finset (Fin n), s.Nonempty →\n            let B : Matrix ↥s ↥s ℝ :=\n              A.submatrix (fun i : ↥s => i.val) (fun j : ↥s => j.val)\n            B.det ≠ 0 ∧ ∀ j : ↥s, (B.updateCol j (fun _ => 1)).det ≠ 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $S_n$ consist of the real ratios $q>1$ for which some nondegenerate non-clique network on exactly $n$ vertices, at some legal parameters of ratio exactly $q$, admits such a fixed point. Set $q^*(n)=\\sup S_n$ when $S_n\\ne\\varnothing$, and $q^*(n)=1$ when $S_n=\\varnothing$.",
+      "id": "threshold-supremum",
+      "lean_fragment": "  let qStar (n : ℕ) : ℝ :=\n    let ratios : Set ℝ := {q | hasWitness n q}\n    @ite ℝ ratios.Nonempty (Classical.propDecidable ratios.Nonempty) (sSup ratios) 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3258c485be5389ddd7f0382508b9a2bbc7f42240",
+  "reading": {
+    "en": {
+      "contribution": "The target asks whether the supremum of admissible inhibition ratios has positive linear lower and upper bounds at every sufficiently large network size. Each ratio counted in the supremum must occur at legal parameters in a nondegenerate non-clique network of exactly that size with a linearly stable full-support fixed point.",
+      "credit": "Weida Liu posed the linear-growth question and proved qualitative divergence. Liu credits J. Geneson with the linear upper bound. TrureTuring established a logarithmic lower bound for the separate logarithmic subquestion.",
+      "motivation": "The threshold for non-clique stable full-support fixed points grows without bound. Determining whether it grows linearly would establish its asymptotic order using the known linear upper bound.",
+      "statement": "Does $q^*(n)=\\Theta(n)$ for the threshold defined below? That is, do there exist two real constants $c,C>0$ and an integer $n_0\\ge 0$ such that every integer $n\\ge n_0$ satisfies\n\n$$\nc n\\le q^*(n)\\le C n?\n$$\n\nLiu cites Geneson’s linear upper bound $q^*(n)\\le n-2$ for sufficiently large $n$. The remaining bound is $q^*(n)\\ge c n$ for a single $c>0$ at every sufficiently large size.",
+      "title": "Does the non-clique stability threshold grow linearly?"
+    },
+    "zh": {
+      "contribution": "本题询问是否存在与规模无关的两个正常数，使可实现抑制比的上确界在每个充分大的规模都介于这两个常数乘以规模之间。计入上确界的比值须由恰好该规模的非退化非团网络在合法参数下实现，且网络具有线性稳定的全支撑不动点。",
+      "credit": "Weida Liu 提出线性增长子问并证明阈值趋于无穷。论文将线性上界归功于 J. Geneson。TrureTuring 为同段独立的对数下界子问给出了证明。",
+      "motivation": "非团网络容许线性稳定全支撑不动点的抑制比阈值随规模增大趋于无穷。若能确立线性增长，就能结合已知线性上界确定阈值的渐近阶。",
+      "statement": "下文定义的阈值是否满足 $q^*(n)=\\Theta(n)$？也就是说，是否存在两个实常数 $c,C>0$ 和整数 $n_0\\ge 0$，使得每个整数 $n\\ge n_0$ 都满足\n\n$$\nc n\\le q^*(n)\\le C n\\;?\n$$\n\nLiu 引用 Geneson 的结果，给出充分大的 $n$ 所满足的线性上界 $q^*(n)\\le n-2$。尚待确定的是，是否存在同一个 $c>0$，使线性下界 $q^*(n)\\ge c n$ 对每个充分大的规模都成立。",
+      "title": "非团稳定性阈值是否按线性阶增长"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-221809-CBEB-LinearGrowthOfTheNonCliqueStabilityThreshold",
+  "review_scope": {
+    "boundary_cases": "The ratio set is empty at sizes zero and one and the threshold is then one. The stable spectrum excludes the imaginary axis, and nondegeneracy tests all nonempty principal subsets.",
+    "correspondence": {
+      "conclusion": "Two positive real constants bound the threshold below and above by linear multiples of the network size at every natural size from one common cutoff onward.",
+      "correspondence": "The graph and matrix clauses describe the same witness class as the paper. The two-sided eventual inequalities are the definition of the linear asymptotic order asked about in the source.",
+      "definitions": "The target uses the supremum of admissible exact-size inhibition ratios from Section One. It implements the non-edge matrix, normalized CTLN matrix, stability and nondegeneracy in Section Two.",
+      "hypotheses": "A witness consists of a loopless non-clique digraph and legal real parameters at the prescribed ratio, with a strictly positive full-support fixed point, strict positive stability and global nondegeneracy.",
+      "reviewer": "site-review-9lGH_pkPtfYQqB3aAM0YHulLxjZ07-0Yh4AbnRGI1cs",
+      "scope": "This answers the linear-growth alternative. The same opening paragraph separately asks for logarithmic and square-root lower bounds and leaves the exact order as its broader question.",
+      "source_statement": "The last sentence of the opening paragraph of Section Five on page eleven of Liu’s second arXiv version explicitly asks whether the threshold has linear growth."
+    },
+    "dependencies": "The source question is on page eleven. The threshold and the upper bound cited from Geneson are on page two. The witness conditions are on page three. The Lean target imports Mathlib.",
+    "domains": "Sizes are natural numbers, inhibition ratios and network parameters are real, vertices form a finite set of the given size, and eigenvalues are taken over the complex numbers.",
+    "nonvacuity": "The eventual claim ranges over every size after the cutoff. A positive linear lower bound eventually exceeds the empty-set value, so it would require actual exact-size witnesses at all sufficiently large sizes.",
+    "preparer": "site-publication-3258c485be5389ddd7f0382508b9a2bbc7f42240",
+    "reviewer": "site-review-9lGH_pkPtfYQqB3aAM0YHulLxjZ07-0Yh4AbnRGI1cs",
+    "source_sha256": "25c3d07d74f1fa7462c7f53d02b99bc3393cdd145da846fa03ca83d8dd15b439",
+    "target_digest": "da1149e0c80a6b1bd978fa7ff17e6f4e094327e12a2d2d5f3372149d96275662"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Weida Liu"
+    ],
+    "locator": "Section Five, page eleven, final sentence of the opening paragraph, the question about linear growth. The threshold is defined in Section One on page two just before Theorem One dot One. The network conditions are in Section Two on page three around Equation Three and before Lemma Two dot One.",
+    "path": "README.md",
+    "prior_credit": "Weida Liu posed the linear-growth question and proved qualitative divergence. Liu credits Geneson with the linear upper bound. TrureTuring established a logarithmic lower bound by constructing witnesses at every sufficiently large size.",
+    "revision": "3258c485be5389ddd7f0382508b9a2bbc7f42240",
+    "sha256": "25c3d07d74f1fa7462c7f53d02b99bc3393cdd145da846fa03ca83d8dd15b439"
+  },
+  "source_digest": "25c3d07d74f1fa7462c7f53d02b99bc3393cdd145da846fa03ca83d8dd15b439",
+  "sources": {
+    "README.md": {
+      "sha256": "25c3d07d74f1fa7462c7f53d02b99bc3393cdd145da846fa03ca83d8dd15b439"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let hasWitness (n : ℕ) (q : ℝ) : Prop :=\n    1 < q ∧\n      ∃ N : Matrix (Fin n) (Fin n) ℝ,\n        (∀ i j, N i j = 0 ∨ N i j = 1) ∧\n        (∀ i, N i i = 0) ∧\n        (∃ i j, i ≠ j ∧ N i j = 1) ∧\n        ∃ ε δ : ℝ,\n          0 < ε ∧ ε < 1 ∧ 0 < δ ∧ ε < δ / (1 + δ) ∧\n          δ * (1 - ε) / ε = q ∧\n          let A : Matrix (Fin n) (Fin n) ℝ :=\n            ε • (1 : Matrix (Fin n) (Fin n) ℝ) +\n              Matrix.of (fun _ _ => 1 - ε) + (δ + ε) • N\n          (∃ x : Fin n → ℝ, (∀ i, 0 < x i) ∧ A.mulVec x = (fun _ => 1)) ∧\n          (∀ z : ℂ, z.re ≤ 0 →\n            (z • (1 : Matrix (Fin n) (Fin n) ℂ) - A.map Complex.ofReal).det ≠ 0) ∧\n          (∀ s : Finset (Fin n), s.Nonempty →\n            let B : Matrix ↥s ↥s ℝ :=\n              A.submatrix (fun i : ↥s => i.val) (fun j : ↥s => j.val)\n            B.det ≠ 0 ∧ ∀ j : ↥s, (B.updateCol j (fun _ => 1)).det ≠ 0)\n  let qStar (n : ℕ) : ℝ :=\n    let ratios : Set ℝ := {q | hasWitness n q}\n    @ite ℝ ratios.Nonempty (Classical.propDecidable ratios.Nonempty) (sSup ratios) 1\n  ∃ c C : ℝ, 0 < c ∧ 0 < C ∧\n    ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →\n      c * (n : ℝ) ≤ qStar n ∧ qStar n ≤ C * (n : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "da1149e0c80a6b1bd978fa7ff17e6f4e094327e12a2d2d5f3372149d96275662"
+  },
+  "target_id": "proposition"
+}
